@@ -81,7 +81,7 @@ if ( ! $juridisch && get_privacy_policy_url() ) {
 						<span class="voet-fotobronnen">Foto's: <?php echo implode( '; ', array_map( fn( $c ) => preg_replace( '/^Foto:\s*/', '', $c ), $GLOBALS['thema_fotobronnen'] ) ); // phpcs:ignore -- al gefilterd met wp_kses. ?></span>
 					<?php endif; ?>
 					<?php if ( $s['footer_maker'] ) : ?>
-						<span class="voet-maker">Website: <a class="voetlink" href="https://creatorsconnect.nl/referral/websites/?utm_source=lekkergeelbusje.nl&amp;utm_medium=referral&amp;utm_campaign=website-credits&amp;utm_content=footer" target="_blank" rel="noopener">Creators Connect</a></span>
+						<span class="voet-maker"><?php echo esc_html( $s['footer_maker_tekst'] ); ?> <?php if ( $s['footer_maker_link'] ) : ?><a class="voetlink" href="<?php echo esc_url( $s['footer_maker_link'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $s['footer_maker_naam'] ); ?></a><?php else : ?><?php echo esc_html( $s['footer_maker_naam'] ); ?><?php endif; ?></span>
 					<?php endif; ?>
 				</div>
 			</div>

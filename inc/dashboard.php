@@ -733,6 +733,9 @@ function thema_dashboard_pagina() {
 								thema_veld_rij( 'Onder het logo', '', thema_tekstveld( 'footer_tekst', 'textarea' ) );
 								thema_veld_rij( 'Copyright', '{jaar} wordt het huidige jaar.', thema_tekstveld( 'footer_copy' ) );
 								thema_veld_rij( 'Maker', '', thema_schakelaar( 'footer_maker', 'Vermelding Creators Connect' ) );
+								thema_veld_rij( 'Tekst vóór de naam', 'Bijvoorbeeld Website:', thema_tekstveld( 'footer_maker_tekst' ) );
+								thema_veld_rij( 'Naam (de link)', '', thema_tekstveld( 'footer_maker_naam' ) );
+								thema_veld_rij( 'Link', 'Met UTM-parameters, zodat je in Analytics ziet dat bezoekers van deze site komen.', thema_tekstveld( 'footer_maker_link', 'url', 'https://creatorsconnect.nl/referral/websites/?utm_source=...' ) );
 								?>
 							</div>
 						</div>

@@ -170,6 +170,9 @@ function thema_schema() {
 		'footer_tekst'        => array( 'textarea', 'Bij Lekker Geel Busje begint je feestje zodra je instapt. Daar gaan we voor.' ),
 		'footer_copy'         => array( 'text', '© {jaar} Lekker Geel Busje' ),
 		'footer_maker'        => array( 'bool', 1 ),
+		'footer_maker_tekst'  => array( 'text', 'Website:' ),
+		'footer_maker_naam'   => array( 'text', 'Creators Connect' ),
+		'footer_maker_link'   => array( 'url', 'https://creatorsconnect.nl/referral/websites/?utm_source=lekkergeelbusje.nl&utm_medium=referral&utm_campaign=website-credits&utm_content=footer' ),
 
 		// Stijl, gelijk aan het stijlpaneel.
 		'hero_stijl'          => array( 'keuze', 'foto', array( 'foto', 'collage', 'bento', 'klassiek', 'fotorol' ) ),

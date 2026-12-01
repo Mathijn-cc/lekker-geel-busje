@@ -458,3 +458,25 @@ add_action( 'gform_register_init_scripts', function ( $form ) {
 		. '})();';
 	GFFormDisplay::add_init_script( $form['id'], 'thema_offerte_tijden', GFFormDisplay::ON_PAGE_RENDER, $script );
 } );
+
+/**
+ * Getalvelden (bijv. aantal personen): geen Engelse bereikmelding "Please enter a number from 1 to 9999" onder het veld.
+ * Het bereik blijft gelden; alleen bij een ongeldig getal volgt een Nederlandse foutmelding.
+ */
+add_filter( 'gform_field_content', function ( $html, $field ) {
+	if ( is_admin() || ! is_object( $field ) || 'number' !== $field->get_input_type() ) {
+		return $html;
+	}
+	$html = preg_replace( '#<div class="gfield_description instruction[^"]*"[^>]*>.*?</div>#s', '', $html );
+	return preg_replace( '#gfield_instruction_\d+_\d+\s*#', '', $html );
+}, 10, 2 );
+
+add_filter( 'gform_field_validation', function ( $uitkomst, $waarde, $form, $field ) {
+	if ( empty( $uitkomst['is_valid'] ) && is_object( $field ) && 'number' === $field->get_input_type() && false !== stripos( (string) $uitkomst['message'], 'number' ) ) {
+		$min = '' !== (string) $field->rangeMin ? $field->rangeMin : 1;
+		$uitkomst['message'] = '' !== (string) $field->rangeMax
+			? sprintf( 'Vul een aantal in van %s tot %s.', $min, $field->rangeMax )
+			: 'Vul een geldig aantal in.';
+	}
+	return $uitkomst;
+}, 10, 4 );
