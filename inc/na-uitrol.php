@@ -123,6 +123,7 @@ function thema_uitroltaken() {
 		'google-tag-manager-v1'   => 'thema_google_tag_manager',
 		'huisregels-v1'           => 'thema_plaats_huisregels',
 		'huisregels-v2'           => 'thema_plaats_huisregels',
+		'huisregels-v3'           => 'thema_plaats_huisregels',
 	);
 }
 
