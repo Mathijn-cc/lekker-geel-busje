@@ -132,6 +132,10 @@ function thema_schema() {
 		'score_bron'          => array( 'keuze', 'vast', array( 'vast', 'trustindex' ) ),
 		'ti_carrousel'        => array( 'widget', '' ),
 		'ti_rating'           => array( 'widget', '' ),
+
+		// Scripts (bijv. Google Tag Manager).
+		'scripts_head'        => array( 'code', '' ),
+		'scripts_body'        => array( 'code', '' ),
 		'instagram'           => array( 'url', 'https://www.instagram.com/lekkergeelbusje' ),
 		'facebook'            => array( 'url', '' ),
 		'tiktok'              => array( 'url', '' ),
@@ -268,6 +272,15 @@ function thema_opschonen( $invoer ) {
 				break;
 			case 'widget':
 				$uit[ $sleutel ] = thema_widget_opschonen( (string) $waarde );
+				break;
+			case 'code':
+				/* Scripts komen ongefilterd in de pagina. Alleen wie dat mag (beheerder, of WP-CLI bij een uitrol) kan ze wijzigen; anders blijft de opgeslagen waarde staan. */
+				if ( current_user_can( 'unfiltered_html' ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+					$uit[ $sleutel ] = trim( (string) $waarde );
+				} else {
+					$oud             = get_option( THEMA_OPTIE, array() );
+					$uit[ $sleutel ] = is_array( $oud ) ? (string) ( $oud[ $sleutel ] ?? '' ) : '';
+				}
 				break;
 			default:
 				$uit[ $sleutel ] = sanitize_text_field( (string) $waarde );

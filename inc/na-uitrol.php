@@ -120,6 +120,7 @@ function thema_uitroltaken() {
 		'foto-kandidaten-sloep-v1' => 'thema_foto_kandidaten_sloep',
 		'foto-kandidaten-sloep-v2' => 'thema_foto_kandidaten_sloep2',
 		'home-vval-banner-plek-v1' => 'thema_home_vval_banner_verplaatsen',
+		'google-tag-manager-v1'   => 'thema_google_tag_manager',
 	);
 }
 
@@ -663,4 +664,30 @@ function thema_contact_snelle_vraag() {
 	}
 	wp_cache_flush();
 	return $uit;
+}
+
+/**
+ * Google Tag Manager (container van de huidige lekkergeelbusje.nl) in de tab Scripts zetten.
+ * Alleen als de velden nog leeg zijn, zodat een eigen invulling nooit overschreven wordt.
+ */
+function thema_google_tag_manager() {
+	$id   = 'GTM-P9GRQH8';
+	$head = "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','" . $id . "');</script>\n<!-- End Google Tag Manager -->";
+	$body = "<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=" . $id . "\"\nheight=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->";
+
+	$s   = get_option( THEMA_OPTIE, array() );
+	$s   = is_array( $s ) ? $s : array();
+	$uit = array();
+	if ( empty( $s['scripts_head'] ) ) {
+		$s['scripts_head'] = $head;
+		$uit[]             = 'head';
+	}
+	if ( empty( $s['scripts_body'] ) ) {
+		$s['scripts_body'] = $body;
+		$uit[]             = 'body';
+	}
+	if ( $uit ) {
+		update_option( THEMA_OPTIE, thema_opschonen( wp_parse_args( $s, thema_standaard() ) ) );
+	}
+	return array( 'gezet' => $uit );
 }

@@ -143,6 +143,11 @@ function thema_tekstveld( $sleutel, $type = 'text', $placeholder = '' ) {
 	return sprintf( '<input type="%s" name="%s" value="%s" class="invoer" placeholder="%s">', esc_attr( $type ), esc_attr( thema_naam( $sleutel ) ), esc_attr( $s[ $sleutel ] ), esc_attr( $placeholder ) );
 }
 
+function thema_codeveld( $sleutel, $placeholder = '' ) {
+	$s = thema_instellingen();
+	return sprintf( '<textarea name="%s" rows="8" class="invoer code" spellcheck="false" placeholder="%s">%s</textarea>', esc_attr( thema_naam( $sleutel ) ), esc_attr( $placeholder ), esc_textarea( (string) $s[ $sleutel ] ) );
+}
+
 function thema_mediaveld( $sleutel, $knoptekst ) {
 	$s   = thema_instellingen();
 	$id  = (int) $s[ $sleutel ];
@@ -243,6 +248,7 @@ function thema_dashboard_pagina() {
 		'animaties'   => array( 'Animaties', 'muziek', 'Scroll, uitklappen en cursor' ),
 		'reviews'     => array( 'Reviews', 'hart', 'Trustindex en de Google-score' ),
 		'footer'      => array( 'Footer', 'route', 'Oproep, teksten en social' ),
+		'scripts'     => array( 'Scripts', 'vonk', 'Tag Manager en andere code' ),
 		'gereedschap' => array( 'Gereedschap', 'schild', 'Voorbeeldinhoud en back-up' ),
 	);
 
@@ -741,6 +747,21 @@ function thema_dashboard_pagina() {
 								thema_veld_rij( 'YouTube', '', thema_tekstveld( 'youtube', 'url', 'https://www.youtube.com/@...' ) );
 								?>
 							</div>
+						</div>
+					</section>
+					<?php /* ---------------- Scripts ---------------- */ ?>
+					<section class="paneel" data-paneel="scripts">
+						<div class="paneel-kop">
+							<h2>Scripts</h2>
+							<p>Code die op elke pagina geladen wordt, zoals Google Tag Manager. Plak de code precies zoals je hem krijgt, inclusief de script-tags.</p>
+						</div>
+
+						<div class="kaartje">
+							<h3 class="kaartje-titel">Code op elke pagina</h3>
+							<?php
+							thema_veld_rij( 'Scripts in de head', 'Komt zo hoog mogelijk in de <head>. Bijvoorbeeld het hoofdscript van Google Tag Manager.', thema_codeveld( 'scripts_head', '<!-- Google Tag Manager -->' ) );
+							thema_veld_rij( 'Scripts in de body', 'Komt direct na de openende <body>-tag. Bijvoorbeeld de noscript-regel van Google Tag Manager.', thema_codeveld( 'scripts_body', '<!-- Google Tag Manager (noscript) -->' ) );
+							?>
 						</div>
 					</section>
 				</form>

@@ -127,6 +127,24 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 
 /**
+ * Scripts uit de thema-instellingen (tab Scripts), bijv. Google Tag Manager.
+ * Head: zo hoog mogelijk in de <head>. Body: direct na de openende <body>-tag.
+ */
+add_action( 'wp_head', function () {
+	$code = (string) thema_instellingen( 'scripts_head' );
+	if ( '' !== $code ) {
+		echo $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- bewust ongefilterd, alleen door beheerders in te vullen.
+	}
+}, 0 );
+
+add_action( 'wp_body_open', function () {
+	$code = (string) thema_instellingen( 'scripts_body' );
+	if ( '' !== $code ) {
+		echo $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- bewust ongefilterd, alleen door beheerders in te vullen.
+	}
+}, 0 );
+
+/**
  * Preload van de gekozen lettertypes, en de js-class voor animaties zonder flits.
  */
 add_action( 'wp_head', function () {
