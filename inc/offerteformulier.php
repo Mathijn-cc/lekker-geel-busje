@@ -480,3 +480,8 @@ add_filter( 'gform_field_validation', function ( $uitkomst, $waarde, $form, $fie
 	}
 	return $uitkomst;
 }, 10, 4 );
+
+/**
+ * Geen Engelse tekenteller ("95 of 1000 max characters") onder tekstvakken. De maximale lengte blijft gelden.
+ */
+add_filter( 'gform_counter_script', '__return_empty_string' );
