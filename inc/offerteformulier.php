@@ -485,3 +485,19 @@ add_filter( 'gform_field_validation', function ( $uitkomst, $waarde, $form, $fie
  * Geen Engelse tekenteller ("95 of 1000 max characters") onder tekstvakken. De maximale lengte blijft gelden.
  */
 add_filter( 'gform_counter_script', '__return_empty_string' );
+
+/**
+ * Geen Engelse vaste teksten van Gravity Forms in de formulieren:
+ * geen "(Required)" achter labels en in de legenda, geen tekenteller, en Nederlandse sublabels bij naamvelden.
+ */
+add_filter( 'gform_field_content', function ( $html, $field ) {
+	if ( is_admin() ) {
+		return $html;
+	}
+	$html = preg_replace( '#<span class=[\'"]gfield_required[^\'"]*[\'"][^>]*>.*?</span>#s', '', $html );
+	return preg_replace( '#\sdata-text-counter-(max|template)=([\'"]).*?\2#', '', $html );
+}, 20, 2 );
+
+add_filter( 'gform_required_legend', '__return_empty_string' );
+add_filter( 'gform_name_first', function () { return 'Voornaam'; } );
+add_filter( 'gform_name_last', function () { return 'Achternaam'; } );
