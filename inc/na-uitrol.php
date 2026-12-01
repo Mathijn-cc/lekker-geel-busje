@@ -121,6 +121,7 @@ function thema_uitroltaken() {
 		'foto-kandidaten-sloep-v2' => 'thema_foto_kandidaten_sloep2',
 		'home-vval-banner-plek-v1' => 'thema_home_vval_banner_verplaatsen',
 		'google-tag-manager-v1'   => 'thema_google_tag_manager',
+		'huisregels-v1'           => 'thema_plaats_huisregels',
 	);
 }
 
