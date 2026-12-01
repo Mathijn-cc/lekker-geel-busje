@@ -467,7 +467,7 @@ add_filter( 'gform_field_content', function ( $html, $field ) {
 	if ( is_admin() || ! is_object( $field ) || 'number' !== $field->get_input_type() ) {
 		return $html;
 	}
-	$html = preg_replace( '#<div class="gfield_description instruction[^"]*"[^>]*>.*?</div>#s', '', $html );
+	$html = preg_replace( '#<div class=[\'"]gfield_description instruction[^\'"]*[\'"][^>]*>.*?</div>#s', '', $html );
 	return preg_replace( '#gfield_instruction_\d+_\d+\s*#', '', $html );
 }, 10, 2 );
 
