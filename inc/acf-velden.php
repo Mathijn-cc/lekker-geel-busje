@@ -727,7 +727,7 @@ function thema_layouts() {
 		thema_veld( $p, 'evenement', 'Evenement', 'text', array_merge( thema_breed( 50 ), array( 'instructions' => 'Staat op het ticket en in de mails.' ) ) ),
 		thema_veld( $p, 'bestemming', 'Bestemming', 'text', array_merge( thema_breed( 50 ), array( 'instructions' => 'Bijvoorbeeld: Rotterdam Ahoy.' ) ) ),
 		thema_veld( $p, 'prijs', 'Standaardprijs per stoel (heen en terug)', 'number', array_merge( thema_breed( 25 ), array( 'default_value' => 25, 'min' => 0, 'step' => 0.5, 'prepend' => '€', 'instructions' => 'Een opstapplek met een eigen prijs gaat voor.' ) ) ),
-		thema_veld( $p, 'max_per_boeking', 'Maximaal per aanmelding', 'number', array_merge( thema_breed( 25 ), array( 'default_value' => 10, 'min' => 1 ) ) ),
+		thema_veld( $p, 'max_per_boeking', 'Maximaal per aanmelding', 'number', array_merge( thema_breed( 25 ), array( 'default_value' => 0, 'min' => 0, 'instructions' => '0 = geen maximum, alleen de vrije stoelen tellen.' ) ) ),
 		thema_veld( $p, 'krap_vanaf', 'Aantal vrij tonen vanaf', 'number', array_merge( thema_breed( 25 ), array( 'default_value' => 15, 'min' => 0, 'instructions' => 'Zijn er minder stoelen vrij, dan staat er "Nog 12 stoelen". Daarboven: "Stoelen vrij".' ) ) ),
 		thema_veld( $p, 'sluit_dagen', 'Aanmelden sluit', 'number', array_merge( thema_breed( 25 ), array( 'default_value' => 1, 'min' => 0, 'append' => 'dag(en) voor de rit', 'instructions' => '0 = tot en met de dag zelf.' ) ) ),
 		thema_veld( $p, 'ritten', 'Ritten', 'repeater', array(

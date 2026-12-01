@@ -141,7 +141,7 @@ function thema_stoelen_normaliseer( $blok, $pagina ) {
 		'prijs'      => $basis,
 		'vanaf'      => min( $prijzen ),
 		'een_prijs'  => 1 === count( array_unique( $prijzen ) ),
-		'max'        => max( 1, (int) ( $blok['max_per_boeking'] ?? 10 ) ),
+		'max'        => max( 0, (int) ( $blok['max_per_boeking'] ?? 0 ) ), // 0 = geen maximum, alleen de vrije stoelen tellen.
 		'krap'       => max( 0, (int) ( $blok['krap_vanaf'] ?? 15 ) ),
 		'ritten'     => $ritten,
 		'opstap'     => $opstap,
@@ -228,8 +228,8 @@ function thema_stoelen_aanmelden() {
 	if ( ! isset( $config['opstap'][ $waarden['opstap'] ] ) ) {
 		$fouten['opstap'] = 'Kies waar je instapt.';
 	}
-	if ( $waarden['aantal'] < 1 || $waarden['aantal'] > $config['max'] ) {
-		$fouten['aantal'] = 'Kies 1 tot ' . $config['max'] . ' stoelen.';
+	if ( $waarden['aantal'] < 1 || ( $config['max'] && $waarden['aantal'] > $config['max'] ) ) {
+		$fouten['aantal'] = $config['max'] ? 'Kies 1 tot ' . $config['max'] . ' stoelen.' : 'Kies minimaal 1 stoel.';
 	} elseif ( $rit && 'open' === $rit['status'] && $waarden['aantal'] > $rit['vrij'] ) {
 		$fouten['aantal'] = 1 === $rit['vrij'] ? 'Er is nog 1 stoel vrij op deze avond.' : 'Er zijn nog ' . $rit['vrij'] . ' stoelen vrij op deze avond.';
 	}

@@ -249,11 +249,11 @@ echo thema_sectie_open( $b, 'stoelen' );
 						<div class="stoelen-aantal">
 							<button type="button" class="stoelen-min" data-stoelen-min aria-label="Een stoel minder" hidden>&minus;</button>
 							<label class="sr-tekst" for="stoelen-aantal">Aantal stoelen</label>
-							<input id="stoelen-aantal" type="number" name="aantal" min="1" max="<?php echo (int) $config['max']; ?>" step="1" inputmode="numeric" value="<?php echo (int) $gekozen['aantal']; ?>" required data-stoelen-aantal<?php echo $kenmerk( 'aantal' ); // phpcs:ignore ?>>
+							<input id="stoelen-aantal" type="number" name="aantal" min="1"<?php echo $config['max'] ? ' max="' . (int) $config['max'] . '"' : ''; ?> step="1" inputmode="numeric" value="<?php echo (int) $gekozen['aantal']; ?>" required data-stoelen-aantal<?php echo $kenmerk( 'aantal' ); // phpcs:ignore ?>>
 							<button type="button" class="stoelen-plus" data-stoelen-plus aria-label="Een stoel meer" hidden>+</button>
 							<span class="stoelen-aantal-prijs" data-stoelen-toon="stoelprijs"><?php echo esc_html( ( $config['een_prijs'] || isset( $opstap[ $gekozen['opstap'] ] ) ? 'x ' : 'x vanaf ' ) . thema_stoelen_euro( $stoelprijs ) . ' per stoel, heen en terug' ); ?></span>
 						</div>
-						<p class="stoelen-uitleg" data-stoelen-aantal-uitleg><?php echo esc_html( 'Maximaal ' . $config['max'] . ' stoelen per aanmelding. Met een grotere groep? Huur dan de hele bus.' ); ?></p>
+						<p class="stoelen-uitleg" data-stoelen-aantal-uitleg<?php echo $config['max'] ? '' : ' hidden'; ?>><?php echo $config['max'] ? esc_html( 'Maximaal ' . $config['max'] . ' stoelen per aanmelding. Met een grotere groep? Huur dan de hele bus.' ) : ''; ?></p>
 					</fieldset>
 
 					<fieldset class="stoelen-stap">

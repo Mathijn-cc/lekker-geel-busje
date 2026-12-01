@@ -21,7 +21,7 @@
 	function start(form) {
 		var prijs  = parseFloat(form.getAttribute('data-prijs')) || 0;
 		var een    = form.getAttribute('data-een') === '1';
-		var max    = parseInt(form.getAttribute('data-max'), 10) || 10;
+		var max    = parseInt(form.getAttribute('data-max'), 10) || 0; // 0 = geen maximum per aanmelding
 		var ritten = lees(form, 'data-ritten');
 		var opstap = lees(form, 'data-opstap');
 		var veld   = form.querySelector('[data-stoelen-aantal]');
@@ -47,7 +47,8 @@
 
 		function grens() {
 			var rit = ritten[gekozen('rit')];
-			return rit ? Math.max(1, Math.min(max, rit.vrij)) : max;
+			var grensMax = max || 999;
+			return rit ? Math.max(1, Math.min(grensMax, rit.vrij)) : grensMax;
 		}
 
 		function bijwerken() {
@@ -68,9 +69,11 @@
 
 			var rit = ritten[gekozen('rit')];
 			if (uitleg) {
-				uitleg.textContent = rit && rit.vrij < max
+				var krap = rit && (max ? rit.vrij < max : rit.vrij <= 15);
+				uitleg.textContent = krap
 					? (rit.vrij === 1 ? 'Op deze avond is nog 1 stoel vrij.' : 'Op deze avond zijn nog ' + rit.vrij + ' stoelen vrij.')
 					: basisUitleg;
+				uitleg.hidden = !uitleg.textContent;
 			}
 
 			toon('rit').textContent    = rit ? rit.tekst : 'Nog kiezen';

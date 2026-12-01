@@ -11,6 +11,8 @@
  * de Tikkie gaat pas uit als een avond het minimum haalt. Berkel-Enschot (Druiventros, € 30) erbij.
  * Annuleren kan niet, doorgeven wel. Geen groepskorting.
  *
+ * 1 dec 2026 (vval-stoelen-v4): geen maximum aantal stoelen per aanmelding.
+ *
  * Concertdata 2027 (gecheckt 17 nov 2026): 14 tot en met 18, 20 tot en met 25 en 27 tot en met 29 januari 2027.
  * Voor de try-out staan de vier weekendavonden open (vr 15, za 16, vr 22, za 23 januari). Ritten, tijden,
  * opstapplekken en aantallen past Lekker Geel Busje zelf aan in het blok Stoelen op de pagina.
@@ -84,7 +86,7 @@ function thema_plaats_vval_stoelen() {
 		array( 'Wat kost een stoel in de bus?', 'Dat hangt af van waar je instapt: hoe dichter bij Rotterdam, hoe lager de prijs. Den Bosch € 37,50, Helvoirt € 35, Haaren € 32,50, Oisterwijk en Berkel-Enschot € 30, Tilburg € 27,50 en Breda € 25. Altijd per persoon, heen en terug.' ),
 		array( 'Zit mijn concertkaartje bij de prijs?', 'Nee. De prijs is voor je stoel in de bus, heen en terug. Je kaartje voor Vrienden van Amstel LIVE koop je zelf via de officiële kaartverkoop.' ),
 		array( 'Hoe betaal ik mijn stoel?', 'Bij je aanmelding betaal je nog niets. Zodra er op jouw avond 15 stoelen zijn verkocht, rijdt de bus en krijg je een Tikkie op je mobiele nummer. Betaal je die binnen 2 dagen, dan staat je stoel vast. Je hebt geen account nodig.' ),
-		array( 'Kan ik meteen voor mijn vrienden boeken?', 'Ja, tot 10 stoelen per aanmelding. Je krijgt één Tikkie voor het hele bedrag. De namen van je vrienden mag je ook later doorgeven.' ),
+		array( 'Kan ik meteen voor mijn vrienden boeken?', 'Ja, zoveel stoelen als er nog vrij zijn op je avond. Je krijgt één Tikkie voor het hele bedrag. De namen van je vrienden mag je ook later doorgeven.' ),
 		array( 'Welke avonden rijdt de bus?', 'Je kunt kiezen uit alle 14 avonden van Vrienden van Amstel LIVE, van 14 tot en met 29 januari. Een avond rijdt zodra er 15 stoelen zijn verkocht; bij de avond zie je of dat al zo is.' ),
 		array( 'Hoe laat vertrekt de bus en hoe laat zijn we terug?', 'De bus vertrekt rond 16:30 bij station Den Bosch en rijdt via Helvoirt (16:45), Haaren (16:52), Oisterwijk (17:02), Berkel-Enschot (17:12) en Tilburg (17:25) naar Breda (17:55). Na afloop rijden we rond 00:15 terug vanaf Ahoy: rond 00:55 ben je in Breda, 01:25 in Tilburg, 01:33 in Berkel-Enschot, 01:43 in Oisterwijk, 01:50 in Haaren, 01:57 in Helvoirt en 02:12 in Den Bosch. De precieze tijden krijg je een week van tevoren.' ),
 		array( 'Waar stap ik precies in?', 'Den Bosch bij het station, Helvoirt bij het busstation, Haaren bij het gemeentehuis, Oisterwijk bij het station, Berkel-Enschot bij De Druiventros, Tilburg bij Stappegoor en Breda bij het station aan de Belcrumzijde. Je terugrit eindigt op dezelfde plek.' ),
@@ -126,7 +128,7 @@ function thema_plaats_vval_stoelen() {
 			'evenement'       => 'Vrienden van Amstel LIVE 2027',
 			'bestemming'      => 'Rotterdam Ahoy',
 			'prijs'           => 25,
-			'max_per_boeking' => 10,
+			'max_per_boeking' => 0,
 			'krap_vanaf'      => 15,
 			'sluit_dagen'     => isset( $huidig['sluit_dagen'] ) && '' !== $huidig['sluit_dagen'] ? (int) $huidig['sluit_dagen'] : 2,
 			'ritten'          => $ritten,
@@ -229,5 +231,38 @@ function thema_vval_agenda_link() {
 		}
 	}
 	clean_post_cache( $festival->ID );
+	return $gezet;
+}
+
+/**
+ * Uitroltaak vval-stoelen-v4 (1 dec 2026): geen maximum aantal stoelen per aanmelding.
+ * Past alleen dat veld en het antwoord in de FAQ aan; de rest van de pagina blijft zoals hij is.
+ */
+function thema_vval_geen_maximum() {
+	if ( ! function_exists( 'get_field' ) ) {
+		return 0;
+	}
+	$pagina = get_page_by_path( 'vrienden-van-amstel-live' );
+	if ( ! $pagina ) {
+		return 0;
+	}
+	$gezet = 0;
+	foreach ( (array) get_field( 'blokken', $pagina->ID ) as $i => $blok ) {
+		$laag = $blok['acf_fc_layout'] ?? '';
+		if ( 'stoelen' === $laag ) {
+			update_sub_field( array( 'blokken', $i + 1, 'max_per_boeking' ), 0, $pagina->ID );
+			$gezet++;
+		}
+		if ( 'faq' === $laag ) {
+			foreach ( (array) ( $blok['vragen'] ?? array() ) as $j => $vraag ) {
+				$antwoord = (string) ( $vraag['antwoord'] ?? '' );
+				if ( false !== strpos( $antwoord, 'tot 10 stoelen per aanmelding' ) ) {
+					update_sub_field( array( 'blokken', $i + 1, 'vragen', $j + 1, 'antwoord' ), str_replace( 'tot 10 stoelen per aanmelding', 'zoveel stoelen als er nog vrij zijn op je avond', $antwoord ), $pagina->ID );
+					$gezet++;
+				}
+			}
+		}
+	}
+	clean_post_cache( $pagina->ID );
 	return $gezet;
 }
