@@ -611,7 +611,28 @@
 			script.src = 'https://cdn.trustindex.io/loader.js?' + houder.getAttribute( 'data-trustindex' );
 			script.defer = true;
 			script.async = true;
+			/* Trustindex tekent pas na een "eerste activiteit" (touch, muis, toets). Op mobiel is de
+			   laatste touch al voorbij als het script hier laadt, dus geven we hem zelf een seintje. */
+			script.addEventListener( 'load', wekTrustindex );
 			houder.appendChild( script );
+		}
+		var wekker = null;
+		function wekTrustindex() {
+			if ( wekker ) {
+				return;
+			}
+			var keer = 0;
+			wekker = setInterval( function () {
+				keer++;
+				window.dispatchEvent( new Event( 'touchstart' ) );
+				var klaar = houders.every( function ( h ) {
+					return h.hasAttribute( 'data-geladen' ) && h.querySelector( '.ti-widget' );
+				} );
+				if ( keer >= 20 || ( klaar && keer >= 3 ) ) {
+					clearInterval( wekker );
+					wekker = null;
+				}
+			}, 250 );
 		}
 		if ( ! ( 'IntersectionObserver' in window ) ) {
 			houders.forEach( laad );
