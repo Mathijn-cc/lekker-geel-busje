@@ -1,0 +1,28 @@
+name: Verkennen live (tijdelijk)
+on:
+  push:
+    branches: [verkennen-live]
+jobs:
+  kijken:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sleutel
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.STAGING_SSH_KEY }}" > ~/.ssh/sleutel
+          chmod 600 ~/.ssh/sleutel
+          ssh-keyscan -p 18765 gnldm1102.siteground.biz >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Rondkijken
+        run: |
+          ssh -i ~/.ssh/sleutel -p 18765 u2594-ag8zh8mdhogx@gnldm1102.siteground.biz '
+            echo "== www"; ls -1 ~/www
+            for d in ~/www/*/public_html; do echo "== $d"; (cd "$d" && wp option get home 2>/dev/null; ls wp-content/themes 2>/dev/null | tr "\n" " "; echo); done
+          '
+      - name: Live thema ophalen
+        run: |
+          ssh -i ~/.ssh/sleutel -p 18765 u2594-ag8zh8mdhogx@gnldm1102.siteground.biz 'cd ~/www/lekkergeelbusje.nl/public_html/wp-content/themes && tar czf - lekker-geel' > live.tgz || echo "niet gevonden"
+          ls -la live.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-thema
+          path: live.tgz
