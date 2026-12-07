@@ -230,3 +230,70 @@ add_filter( 'max_srcset_image_width', function () {
 add_filter( 'big_image_size_threshold', function () {
 	return 2560;
 } );
+
+/**
+ * Reacties volledig uit: geen formulier, geen pingbacks, geen route voor spambots
+ * en niets meer van reacties in de beheeromgeving.
+ */
+add_filter( 'comments_open', '__return_false', 20 );
+add_filter( 'pings_open', '__return_false', 20 );
+add_filter( 'comments_array', '__return_empty_array', 10 );
+add_filter( 'feed_links_show_comments_feed', '__return_false' );
+
+add_action( 'init', function () {
+	foreach ( get_post_types() as $type ) {
+		remove_post_type_support( $type, 'comments' );
+		remove_post_type_support( $type, 'trackbacks' );
+	}
+}, 100 );
+
+/* Bots posten direct naar wp-comments-post.php, de REST API of XML-RPC: alle drie dicht. */
+add_action( 'pre_comment_on_post', function () {
+	wp_die( 'Reacties staan uit.', '', array( 'response' => 403 ) );
+} );
+add_filter( 'rest_endpoints', function ( $routes ) {
+	foreach ( array_keys( $routes ) as $route ) {
+		if ( 0 === strpos( $route, '/wp/v2/comments' ) ) {
+			unset( $routes[ $route ] );
+		}
+	}
+	return $routes;
+} );
+add_filter( 'xmlrpc_methods', function ( $methods ) {
+	unset( $methods['pingback.ping'], $methods['pingback.extensions.getPingbacks'], $methods['wp.newComment'] );
+	return $methods;
+} );
+add_filter( 'wp_headers', function ( $headers ) {
+	unset( $headers['X-Pingback'] );
+	return $headers;
+} );
+
+/* Beheeromgeving: menu, adminbalk en dashboardwidget weg. */
+add_action( 'admin_menu', function () {
+	remove_menu_page( 'edit-comments.php' );
+	remove_submenu_page( 'options-general.php', 'options-discussion.php' );
+} );
+add_action( 'admin_init', function () {
+	global $pagenow;
+	if ( in_array( $pagenow, array( 'edit-comments.php', 'comment.php', 'options-discussion.php' ), true ) ) {
+		wp_safe_redirect( admin_url() );
+		exit;
+	}
+	/* Eenmalig: standaardinstellingen dicht, bestaande berichten dicht, openstaande reacties naar spam. */
+	if ( ! get_option( 'thema_reacties_uit' ) ) {
+		global $wpdb;
+		update_option( 'default_comment_status', 'closed' );
+		update_option( 'default_ping_status', 'closed' );
+		update_option( 'default_pingback_flag', 0 );
+		$wpdb->query( "UPDATE {$wpdb->posts} SET comment_status = 'closed', ping_status = 'closed'" );
+		$wpdb->query( "UPDATE {$wpdb->comments} SET comment_approved = 'spam' WHERE comment_approved = '0'" );
+		update_option( 'thema_reacties_uit', 1, false );
+	}
+} );
+add_action( 'wp_dashboard_setup', function () {
+	remove_meta_box( 'dashboard_recent_comments', 'dashboard', 'normal' );
+} );
+add_action( 'wp_before_admin_bar_render', function () {
+	global $wp_admin_bar;
+	$wp_admin_bar->remove_node( 'comments' );
+} );
