@@ -127,6 +127,15 @@ function thema_schema() {
 		'menu_knop_kort'      => array( 'text', 'Offerte' ),
 		'menu_knop_hover'     => array( 'text', 'Gratis en vrijblijvend' ),
 		'menu_kaart_tekst'    => array( 'text', 'Jouw feest begint in de bus!' ),
+
+		// Uitgelicht: tijdelijke actie in het open menu en de footer (bijv. de bus naar Vrienden van Amstel LIVE).
+		'uitgelicht_aan'      => array( 'bool', 1 ),
+		'uitgelicht_label'    => array( 'text', 'Nieuw' ),
+		'uitgelicht_tekst'    => array( 'text', 'Met de bus naar Vrienden van Amstel LIVE' ),
+		'uitgelicht_sub'      => array( 'text', 'Losse stoelen, heen en terug vanaf € 25' ),
+		'uitgelicht_kort'     => array( 'text', 'Bus naar Vrienden van Amstel' ),
+		'uitgelicht_link'     => array( 'url', '' ),
+		'uitgelicht_tot'      => array( 'text', '2027-01-29' ),
 		'score'               => array( 'text', '5,0' ),
 		'score_label'         => array( 'text', 'op Google' ),
 		'score_bron'          => array( 'keuze', 'vast', array( 'vast', 'trustindex' ) ),

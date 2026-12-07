@@ -998,6 +998,82 @@ div.menulaag nav.menulaag-links a.overlaylink::before {
     display: none;
   }
 }
+/*Overlay -- Uitgelicht*/
+div.menulaag nav.menulaag-links a.menulaag-uitgelicht {
+  display:       flex;
+  align-items:   center;
+  gap:           14px;
+  align-self:    flex-start;
+  max-width:     100%;
+  margin-top:    clamp(10px, 1.6vw, 18px);
+  padding:       12px 12px 12px 14px;
+  border-radius: 20px;
+  background:    rgba(250, 245, 238, .08);
+  border:        1.5px solid rgba(255, 175, 0, .45);
+  color:         var(--kleur-creme);
+  transition:    background-color .25s, border-color .25s, transform .3s var(--veer);
+}
+div.menulaag nav.menulaag-links a.menulaag-uitgelicht:hover {
+  background:   rgba(255, 175, 0, .14);
+  border-color: var(--kleur-geel);
+  transform:    translateY(-2px);
+}
+div.menulaag nav.menulaag-links a.menulaag-uitgelicht span.menulaag-uitgelicht-label {
+  flex:           none;
+  padding:        4px 9px;
+  background:     var(--kleur-geel);
+  color:          var(--kleur-paars);
+  font-size:      12px;
+  font-weight:    800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transform:      rotate(-3deg);
+}
+div.menulaag nav.menulaag-links a.menulaag-uitgelicht span.menulaag-uitgelicht-tekst {
+  display:        flex;
+  flex-direction: column;
+  gap:            2px;
+  min-width:      0;
+}
+div.menulaag nav.menulaag-links a.menulaag-uitgelicht span.menulaag-uitgelicht-tekst span.menulaag-uitgelicht-kop {
+  font-family:    var(--kop-letter);
+  font-weight:    var(--kop-gewicht);
+  font-size:      clamp(17px, 1.5vw, 21px);
+  letter-spacing: -.02em;
+  line-height:    1.15;
+}
+div.menulaag nav.menulaag-links a.menulaag-uitgelicht span.menulaag-uitgelicht-tekst span.menulaag-uitgelicht-sub {
+  font-size: 14px;
+  opacity:   .75;
+}
+div.menulaag nav.menulaag-links a.menulaag-uitgelicht span.menulaag-uitgelicht-pijl {
+  flex:            none;
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  width:           36px;
+  height:          36px;
+  margin-left:     auto;
+  border-radius:   50%;
+  background:      var(--kleur-geel);
+  color:           var(--kleur-paars);
+}
+@media (max-width: 999px) {
+  div.menulaag nav.menulaag-links a.menulaag-uitgelicht {
+    align-self: stretch;
+    margin-top: 18px;
+  }
+}
+@media (max-width: 420px) {
+  div.menulaag nav.menulaag-links a.menulaag-uitgelicht {
+    gap:     10px;
+    padding: 10px 10px 10px 12px;
+  }
+  div.menulaag nav.menulaag-links a.menulaag-uitgelicht span.menulaag-uitgelicht-label {
+    font-size: 11px;
+    padding:   3px 7px;
+  }
+}
 /*Overlay -- Gele kaart*/
 div.menulaag div.menulaag-kaart {
   justify-self:   end;
@@ -1217,6 +1293,25 @@ footer.voet div.voetraster a.voetlink {
 footer.voet a.voetlink:hover {
   color:                 var(--kleur-creme);
   text-decoration-color: currentColor;
+}
+/*Voet -- Uitgelicht bovenaan de eerste kolom*/
+footer.voet div.voetraster a.voetlink.voetlink-uitgelicht {
+  opacity:     1;
+  color:       var(--kleur-geel);
+  font-weight: 700;
+}
+footer.voet div.voetraster a.voetlink.voetlink-uitgelicht span.voetlink-label {
+  display:        inline-block;
+  margin-left:    6px;
+  padding:        2px 7px;
+  background:     var(--kleur-geel);
+  color:          var(--kleur-paars);
+  font-size:      11px;
+  font-weight:    800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+  transform:      rotate(-3deg);
 }
 /*Voet -- Onderste regel*/
 footer.voet div.voet-binnen div.voet-onder {

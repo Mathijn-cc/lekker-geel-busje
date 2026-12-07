@@ -266,3 +266,20 @@ function thema_vval_geen_maximum() {
 	clean_post_cache( $pagina->ID );
 	return $gezet;
 }
+
+/**
+ * Uitroltaak vval-uitgelicht-v1 (7 dec 2026): de actie Uitgelicht (open menu en footer) linkt naar de stoelverkoop,
+ * tot en met de laatste avond (29 januari 2027).
+ */
+function thema_vval_uitgelicht() {
+	$pagina = get_page_by_path( 'vrienden-van-amstel-live' );
+	if ( ! $pagina ) {
+		return 'pagina niet gevonden';
+	}
+	$opties                     = thema_instellingen();
+	$opties['uitgelicht_aan']   = 1;
+	$opties['uitgelicht_link']  = get_permalink( $pagina );
+	$opties['uitgelicht_tot']   = '2027-01-29';
+	update_option( THEMA_OPTIE, $opties );
+	return array( 'link' => $opties['uitgelicht_link'] );
+}

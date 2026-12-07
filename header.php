@@ -45,6 +45,17 @@ $offerte_knop = function ( $variant, $kort = false ) use ( $s ) {
 				<?php foreach ( $links as $link ) : ?>
 					<a class="overlaylink" href="<?php echo esc_url( $link['url'] ); ?>"<?php echo $link['doel'] ? ' target="' . esc_attr( $link['doel'] ) . '"' : ''; ?>><?php echo esc_html( $link['titel'] ); ?></a>
 				<?php endforeach; ?>
+				<?php $uitgelicht = thema_uitgelicht(); ?>
+				<?php if ( $uitgelicht ) : ?>
+					<a class="menulaag-uitgelicht" href="<?php echo esc_url( $uitgelicht['url'] ); ?>">
+						<?php if ( $uitgelicht['label'] ) : ?><span class="menulaag-uitgelicht-label"><?php echo esc_html( $uitgelicht['label'] ); ?></span><?php endif; ?>
+						<span class="menulaag-uitgelicht-tekst">
+							<span class="menulaag-uitgelicht-kop"><?php echo esc_html( $uitgelicht['tekst'] ); ?></span>
+							<?php if ( $uitgelicht['sub'] ) : ?><span class="menulaag-uitgelicht-sub"><?php echo esc_html( $uitgelicht['sub'] ); ?></span><?php endif; ?>
+						</span>
+						<span class="menulaag-uitgelicht-pijl" aria-hidden="true"><?php echo thema_icoon( 'chevron' ); ?></span>
+					</a>
+				<?php endif; ?>
 			</nav>
 			<div class="menulaag-kaart">
 				<span class="menulaag-kaart-zin"><?php echo esc_html( $s['menu_kaart_tekst'] ); ?></span>

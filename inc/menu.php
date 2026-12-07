@@ -44,6 +44,32 @@ function thema_menu_naam( $locatie ) {
 }
 
 /**
+ * Tijdelijke actie (Uitgelicht) voor het open menu en de footer.
+ * Null als hij uit staat, geen link heeft, de einddatum voorbij is of je al op de actiepagina bent.
+ */
+function thema_uitgelicht() {
+	$s = thema_instellingen();
+	if ( empty( $s['uitgelicht_aan'] ) || empty( $s['uitgelicht_link'] ) || empty( $s['uitgelicht_tekst'] ) ) {
+		return null;
+	}
+	$tot = trim( (string) $s['uitgelicht_tot'] );
+	if ( $tot && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $tot ) && wp_date( 'Y-m-d' ) > $tot ) {
+		return null;
+	}
+	$hier = untrailingslashit( (string) strtok( home_url( add_query_arg( array() ) ), '?#' ) );
+	if ( $hier && untrailingslashit( (string) strtok( $s['uitgelicht_link'], '?#' ) ) === $hier ) {
+		return null;
+	}
+	return array(
+		'label' => (string) $s['uitgelicht_label'],
+		'tekst' => (string) $s['uitgelicht_tekst'],
+		'sub'   => (string) $s['uitgelicht_sub'],
+		'kort'  => (string) ( $s['uitgelicht_kort'] ?: $s['uitgelicht_tekst'] ),
+		'url'   => (string) $s['uitgelicht_link'],
+	);
+}
+
+/**
  * Terugval voor het hoofdmenu als er nog niets is ingesteld.
  */
 function thema_hoofdmenu_items() {

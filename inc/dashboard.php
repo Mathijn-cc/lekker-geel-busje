@@ -343,6 +343,22 @@ function thema_dashboard_pagina() {
 								thema_veld_rij( 'Tekst bij hover', 'Rolt in beeld als je over de knop beweegt.', thema_tekstveld( 'menu_knop_hover' ) );
 								thema_veld_rij( 'Zin in het menu', 'Grote zin op de gele kaart in het open menu.', thema_tekstveld( 'menu_kaart_tekst' ) );
 								thema_veld_rij( 'Knop naar boven', 'Klein rondje boven de WhatsApp-knop, verschijnt als je een stuk naar beneden scrolt.', thema_schakelaar( 'naar_boven', 'Tonen' ) );
+								?>
+							</div>
+						</div>
+
+						<div class="kaartje">
+							<h3 class="kaartje-titel">Uitgelicht in menu en footer</h3>
+							<p class="kaartje-tekst">Een tijdelijke actie, zoals de bus naar Vrienden van Amstel LIVE. Staat in het open menu onder de links en bovenaan de eerste footerkolom. Verdwijnt vanzelf na de einddatum, en niet op de actiepagina zelf.</p>
+							<div class="veldenraster">
+								<?php
+								thema_veld_rij( 'Tonen', '', thema_schakelaar( 'uitgelicht_aan', 'Aan' ) );
+								thema_veld_rij( 'Link', 'Leeg = niet tonen.', thema_tekstveld( 'uitgelicht_link', 'url', home_url( '/vrienden-van-amstel-live/' ) ) );
+								thema_veld_rij( 'Label', 'Klein geel label, bijv. Nieuw.', thema_tekstveld( 'uitgelicht_label' ) );
+								thema_veld_rij( 'Tekst in het menu', '', thema_tekstveld( 'uitgelicht_tekst' ) );
+								thema_veld_rij( 'Regel eronder', '', thema_tekstveld( 'uitgelicht_sub' ) );
+								thema_veld_rij( 'Korte tekst in de footer', '', thema_tekstveld( 'uitgelicht_kort' ) );
+								thema_veld_rij( 'Tonen tot en met', '', thema_tekstveld( 'uitgelicht_tot', 'date' ) );
 								thema_veld_rij( 'Google Places API-sleutel', 'Voor de adreszoeker in het offerteformulier, vindt ook bedrijfsnamen. Leeg = zoeken via PDOK (alleen Nederlandse adressen en plaatsen). Zet Places API (New) aan en beperk de sleutel tot die API.', thema_tekstveld( 'google_places_sleutel', 'password', 'AIza...' ) );
 								?>
 							</div>

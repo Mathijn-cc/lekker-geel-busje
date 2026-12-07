@@ -64,6 +64,13 @@ if ( ! $juridisch && get_privacy_policy_url() ) {
 					?>
 					<div class="voetkolom">
 						<span class="voetkolom-kop"><?php echo esc_html( thema_menu_naam( $locatie ) ); ?></span>
+						<?php
+						/* De tijdelijke actie bovenaan de eerste kolom (Snel naar). */
+						$uitgelicht = 'footer_1' === $locatie ? thema_uitgelicht() : null;
+						if ( $uitgelicht ) :
+							?>
+							<a class="voetlink voetlink-uitgelicht" href="<?php echo esc_url( $uitgelicht['url'] ); ?>"><?php echo esc_html( $uitgelicht['kort'] ); ?><?php if ( $uitgelicht['label'] ) : ?> <span class="voetlink-label"><?php echo esc_html( $uitgelicht['label'] ); ?></span><?php endif; ?></a>
+						<?php endif; ?>
 						<?php foreach ( $items as $item ) : ?>
 							<a class="voetlink" href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['titel'] ); ?></a>
 						<?php endforeach; ?>
